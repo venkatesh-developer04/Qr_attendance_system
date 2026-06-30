@@ -40,25 +40,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body{font-family:'Inter',system-ui,sans-serif}
-        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-        .float{animation:float 6s ease-in-out infinite}
-        .grid-pattern{background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:22px 22px}
+        body{
+            font-family:'Inter',system-ui,sans-serif;
+            background:
+                radial-gradient(ellipse 80% 60% at 15% 10%,rgba(167,139,250,.42) 0%,transparent 55%),
+                radial-gradient(ellipse 60% 50% at 85% 88%,rgba(236,72,153,.30) 0%,transparent 55%),
+                radial-gradient(ellipse 50% 40% at 88% 12%,rgba(99,102,241,.22) 0%,transparent 50%),
+                radial-gradient(ellipse 55% 45% at 10% 85%,rgba(16,185,129,.20) 0%,transparent 50%),
+                linear-gradient(135deg,#7f7fd5 0%,#86a8e7 50%,#91eae4 100%);
+            background-attachment:fixed;
+        }
     </style>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-800 grid place-items-center p-4">
-<div class="absolute inset-0 grid-pattern opacity-50"></div>
+<body class="min-h-screen grid place-items-center p-4">
 
-    <!-- Login card -->
-    <div class="relative w-full max-w-sm bg-white rounded-2xl shadow-2xl p-8">
+    <!-- Login card (frosted glass) -->
+    <div class="relative w-full max-w-sm rounded-2xl p-8"
+         style="background:rgba(255,255,255,.40);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.20);box-shadow:0 4px 30px rgba(0,0,0,.10)">
         <div class="flex flex-col items-center mb-8">
-            <img src="<?= BASE_URL ?>/assets/logo.svg" alt="Logo" class="w-16 h-16 rounded-2xl shadow-lg">
+            <img src="<?= BASE_URL ?>/assets/logo.svg" alt="Logo" class="w-16 h-16 rounded-2xl shadow-lg ring-1 ring-white/50">
             <h1 class="text-2xl font-bold text-slate-800 tracking-tight mt-4">Welcome back</h1>
-            <p class="text-slate-500 text-sm mt-1">Sign in to continue</p>
+            <p class="text-slate-600 text-sm mt-1">Sign in to continue</p>
         </div>
 
             <?php if ($error): ?>
-                <div class="bg-red-50 border border-red-200 text-red-700 rounded-xl px-4 py-3 text-sm mb-5 flex items-center gap-2">
+                <div class="bg-red-500/15 border border-red-400/40 text-red-700 rounded-xl px-4 py-3 text-sm mb-5 flex items-center gap-2">
                     <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     <?= e($error) ?>
                 </div>
@@ -69,37 +75,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div>
                     <label class="block text-sm font-medium text-slate-700 mb-1.5">Username</label>
                     <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                         </span>
                         <input type="text" name="username" value="<?= e(post('username')) ?>" required autofocus
-                               class="w-full rounded-xl border border-slate-300 pl-11 pr-4 py-3 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"
+                               class="w-full rounded-xl bg-white/40 border border-white/40 text-slate-800 placeholder-slate-500 pl-11 pr-4 py-3 text-sm focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 outline-none transition"
                                placeholder="admin">
                     </div>
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-slate-700 mb-1.5">Password</label>
                     <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                         </span>
                         <input type="password" name="password" id="password" required
-                               class="w-full rounded-xl border border-slate-300 pl-11 pr-11 py-3 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"
+                               class="w-full rounded-xl bg-white/40 border border-white/40 text-slate-800 placeholder-slate-500 pl-11 pr-11 py-3 text-sm focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 outline-none transition"
                                placeholder="Enter your password">
-                        <button type="button" onclick="togglePw()" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600">
+                        <button type="button" onclick="togglePw()" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-500 hover:text-slate-700">
                             <svg id="eye" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                         </button>
                     </div>
                 </div>
                 <button type="submit"
-                        class="w-full bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-700 hover:to-indigo-600 text-white font-semibold py-3 rounded-xl shadow-lg shadow-indigo-600/25 transition flex items-center justify-center gap-2">
+                        class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl shadow-lg shadow-indigo-600/30 transition flex items-center justify-center gap-2">
                     Sign In
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                 </button>
             </form>
 
-        <div class="mt-6 rounded-xl bg-slate-100 border border-slate-200 px-4 py-3 text-center text-xs text-slate-500">
-            Default credentials &mdash; <span class="font-semibold text-slate-700">admin</span> / <span class="font-semibold text-slate-700">admin123</span>
+        <div class="mt-6 rounded-xl bg-white/30 border border-white/40 px-4 py-3 text-center text-xs text-slate-600">
+            Default credentials &mdash; <span class="font-semibold text-slate-800">admin</span> / <span class="font-semibold text-slate-800">admin123</span>
         </div>
     </div>
 

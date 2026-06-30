@@ -12,17 +12,16 @@ $nav = [
 ];
 ?>
 <aside id="sidebar"
-       class="fixed inset-y-0 left-0 z-30 w-64 flex flex-col
-              bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 text-slate-300
-              border-r border-white/5 shadow-2xl shadow-black/30
+       class="fixed inset-y-0 left-0 z-30 w-64 flex flex-col text-slate-700
+              border-r border-white/20 shadow-xl shadow-black/10
               -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
 
     <!-- Brand -->
-    <div class="h-16 flex items-center gap-3 px-5 border-b border-white/5">
-        <img src="<?= BASE_URL ?>/assets/logo.svg" alt="Logo" class="w-9 h-9 rounded-xl shadow-lg shadow-indigo-900/40">
+    <div class="h-16 flex items-center gap-3 px-5 border-b border-white/20">
+        <img src="<?= BASE_URL ?>/assets/logo.svg" alt="Logo" class="w-9 h-9 rounded-xl shadow-lg shadow-indigo-900/20">
         <div class="leading-tight">
-            <p class="text-white font-semibold tracking-tight">QR Attendance</p>
-            <p class="text-[11px] text-slate-400">Admin Panel</p>
+            <p class="text-slate-800 font-semibold tracking-tight">QR Attendance</p>
+            <p class="text-[11px] text-slate-500">Admin Panel</p>
         </div>
     </div>
 
@@ -34,10 +33,10 @@ $nav = [
             <a href="<?= BASE_URL . '/' . $href ?>"
                class="group relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150
                       <?= $active
-                            ? 'bg-gradient-to-r from-indigo-600 to-indigo-500 text-white shadow-lg shadow-indigo-900/40'
-                            : 'text-slate-400 hover:bg-white/5 hover:text-white' ?>">
+                            ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
+                            : 'text-slate-600 hover:bg-white/40 hover:text-slate-900' ?>">
                 <?php if ($active): ?>
-                    <span class="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-r-full bg-white/90"></span>
+                    <span class="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-r-full bg-white"></span>
                 <?php endif; ?>
                 <svg class="w-5 h-5 flex-shrink-0 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="<?= $icon ?>"/></svg>
                 <?= e($label) ?>
@@ -46,9 +45,9 @@ $nav = [
     </nav>
 
     <!-- Logout -->
-    <div class="p-3 border-t border-white/5">
+    <div class="p-3 border-t border-white/20">
         <a href="<?= BASE_URL ?>/logout.php"
-           class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:bg-red-500/90 hover:text-white transition-all duration-150">
+           class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-red-500 hover:text-white transition-all duration-150">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
             Logout
         </a>

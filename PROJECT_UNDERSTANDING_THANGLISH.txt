@@ -1,0 +1,145 @@
+==========================================================================
+   QR ATTENDANCE MANAGEMENT SYSTEM
+   Project Understanding  (How to build + Workflow) - THANGLISH la
+==========================================================================
+
+Inda file la rendu thing brief ah iruku:
+   PART A : Project ah eppadi build pannrathu (step by step)
+   PART B : Project workflow (run aana eppadi work aagudhu)
+
+
+==========================================================================
+   PART A :  PROJECT EPPADI BUILD PANNRATHU  (How to build)
+==========================================================================
+
+Tech stack:
+   - PHP 8        -> backend logic
+   - MySQL/MariaDB -> database
+   - TailwindCSS  -> UI design (CDN)
+   - Vanilla JS + html5-qrcode -> QR scan
+   - XAMPP        -> local server (Apache + MySQL)
+
+
+STEP 1 : Setup / Folder ready pannu
+   - XAMPP install pannu.
+   - htdocs kulla "attendance" folder create pannu.
+     (path: C:\xampp\htdocs\attendance)
+   - Ulla inda maathiri folders pannu:
+        config/    -> DB connection, settings
+        includes/  -> common files (header, sidebar, footer, functions)
+        assets/    -> logo, images
+        uploads/qrcodes/ -> student QR images save aagum
+
+STEP 2 : Database design pannu
+   - "attendance_db" nu database create pannu.
+   - 6 tables venum:
+        admins    -> login user
+        classes   -> class details
+        students  -> student + register_number + qr_code
+        attendance-> daily scan records (Present/Late/Skip)
+        settings  -> time, fine rules
+        fines     -> student fine amount
+   - Idhellam "database.sql" file la potu, install.php moolama
+     auto create pannalaam.
+
+STEP 3 : DB connection (config)
+   - config/database.php la PDO connection pannu.
+   - PDO use pannrathu mukkiyam -> Prepared Statements ku,
+     SQL injection varaadhu.
+
+STEP 4 : Common helper functions (includes/functions.php)
+   - login check, csrf token, password hash, qr generate,
+     fine calculate ellam inga oru thadava write pannu.
+   - Ovvoru page layum repeat pannama, inga irundhu use pannrom.
+
+STEP 5 : Layout (header / sidebar / footer)
+   - sidebar.php -> left menu (fixed position).
+   - header.php  -> top bar + flash message.
+   - footer.php  -> bottom + mobile menu JS.
+   - TailwindCSS CDN ah <head> la add pannu.
+
+STEP 6 : Login system (index.php)
+   - admin username/password -> verify (bcrypt).
+   - session set pannu, csrf token check pannu.
+
+STEP 7 : Modules build pannu (oru oru ah)
+   - classes.php   -> class add/edit/delete
+   - students.php  -> student add + QR auto generate
+   - scanner.php   -> camera la QR scan (new tab)
+   - mark_attendance.php -> scan vandha status decide + DB save
+   - reports.php   -> filter + history table
+   - export.php    -> CSV download
+   - settings.php  -> time/fine maathrathu
+   - dashboard.php -> total/present/late/absent stats
+
+STEP 8 : Test + Run
+   - install.php run pannu (DB + admin auto create).
+   - login -> class add -> student add -> scan -> report check.
+
+   (Order to build: Database -> Connection -> Functions -> Layout
+    -> Login -> Modules -> Test)
+
+
+==========================================================================
+   PART B :  WORKFLOW  (Run aana eppadi work aagudhu)
+==========================================================================
+
+1) INSTALL
+     install.php -> database, tables, default admin create aagum.
+
+2) LOGIN
+     admin / admin123 -> session create.
+
+3) CLASS CREATE
+     Classes page la new class add (ex: BCA 1st Year).
+
+4) STUDENT ADD
+     Students page la name + register number + class.
+     -> udane student ku QR code auto generate aagum
+        (/uploads/qrcodes/ la save).
+
+5) SCAN / ATTENDANCE
+     Scanner page -> Start Camera -> QR kaatu.
+     Server time check panni status decide pannum:
+        On time   -> Present
+        Late time  -> Late
+        Already scan -> Skip (duplicate)
+     Camera illana register number type panni "Mark".
+
+6) FINE AUTO CALCULATE
+     late count > max late days aana,
+        fine = fine_amount x late count
+     -> fines table la auto save.
+
+7) REPORTS
+     Date / Class / Student filter -> history paaru.
+     "Export CSV" -> Excel ku download.
+
+8) SETTINGS
+     start time, late threshold, fine amount, max late days
+     maathalaam. Admin password um maathalaam.
+
+
+--------------------------------------------------------------------------
+ATTENDANCE LOGIC (short)
+--------------------------------------------------------------------------
+   already Present/Late inniku  -> Skip
+   scan time <= late threshold  -> Present
+   illana                       -> Late
+   Absent = Total students - (Present + Late) inniku
+
+
+--------------------------------------------------------------------------
+SECURITY (short)
+--------------------------------------------------------------------------
+   - PDO prepared statements -> SQL injection thaduppu
+   - password_hash (bcrypt)  -> password safe
+   - CSRF token              -> fake form submit thaduppu
+   - session check           -> login illama page open aagaadhu
+   - htmlspecialchars        -> XSS thaduppu
+
+
+==========================================================================
+   THE END -  Build order ah follow pannu, easy ah puriyum.
+   All the best!
+==========================================================================

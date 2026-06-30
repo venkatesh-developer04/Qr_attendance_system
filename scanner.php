@@ -13,21 +13,34 @@ require_login();
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>body{font-family:'Inter',system-ui,sans-serif}#reader{border-radius:0.75rem;overflow:hidden}</style>
+    <style>
+        body{font-family:'Inter',system-ui,sans-serif;
+            background:
+                radial-gradient(ellipse 80% 60% at 15% 10%,rgba(167,139,250,.42) 0%,transparent 55%),
+                radial-gradient(ellipse 60% 50% at 85% 88%,rgba(236,72,153,.30) 0%,transparent 55%),
+                radial-gradient(ellipse 50% 40% at 88% 12%,rgba(99,102,241,.22) 0%,transparent 50%),
+                radial-gradient(ellipse 55% 45% at 10% 85%,rgba(16,185,129,.20) 0%,transparent 50%),
+                linear-gradient(135deg,#7f7fd5 0%,#86a8e7 50%,#91eae4 100%);
+            background-attachment:fixed;min-height:100vh}
+        #reader{border-radius:0.75rem;overflow:hidden}
+        .glass{background:rgba(255,255,255,.40)!important;backdrop-filter:blur(10px);
+            -webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.20);
+            box-shadow:0 4px 30px rgba(0,0,0,.10)}
+    </style>
 </head>
-<body class="min-h-screen bg-slate-900 text-slate-100 p-4">
+<body class="min-h-screen text-slate-800 p-4">
 <div class="max-w-3xl mx-auto">
     <div class="flex items-center justify-between mb-6">
         <div class="flex items-center gap-2">
             <img src="<?= BASE_URL ?>/assets/logo.svg" alt="Logo" class="w-9 h-9 rounded-lg">
             <h1 class="text-xl font-bold">Attendance Scanner</h1>
         </div>
-        <a href="<?= BASE_URL ?>/dashboard.php" class="text-sm text-slate-400 hover:text-white">&larr; Dashboard</a>
+        <a href="<?= BASE_URL ?>/dashboard.php" class="text-sm text-slate-600 hover:text-slate-900">&larr; Dashboard</a>
     </div>
 
     <div class="grid md:grid-cols-2 gap-6">
         <!-- Camera -->
-        <div class="bg-slate-800 rounded-2xl p-5">
+        <div class="glass rounded-2xl p-5 shadow-2xl shadow-black/30">
             <div id="reader" class="w-full"></div>
             <div class="mt-4 flex gap-2">
                 <button id="startBtn" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium py-2.5 rounded-lg">Start Camera</button>
@@ -37,21 +50,21 @@ require_login();
             <!-- Manual entry fallback -->
             <form id="manualForm" class="mt-4 flex gap-2">
                 <input id="manualCode" type="text" placeholder="Or type register number"
-                       class="flex-1 rounded-lg bg-slate-900 border border-slate-700 px-3 py-2.5 text-sm text-white outline-none focus:border-indigo-500">
+                       class="flex-1 rounded-lg bg-white/40 border border-white/40 px-3 py-2.5 text-sm text-slate-800 placeholder-slate-500 outline-none focus:border-indigo-400">
                 <button class="bg-slate-700 hover:bg-slate-600 text-white text-sm font-medium px-4 rounded-lg">Mark</button>
             </form>
         </div>
 
         <!-- Result -->
-        <div class="bg-slate-800 rounded-2xl p-5 flex flex-col">
-            <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-3">Last Scan</h2>
+        <div class="glass rounded-2xl p-5 flex flex-col shadow-2xl shadow-black/30">
+            <h2 class="text-sm font-semibold text-slate-600 uppercase tracking-wide mb-3">Last Scan</h2>
             <div id="result" class="flex-1 grid place-items-center text-center">
                 <p class="text-slate-500 text-sm">Scan a student QR code to mark attendance.</p>
             </div>
             <div id="counts" class="grid grid-cols-3 gap-2 mt-4 text-center">
-                <div class="bg-slate-900 rounded-lg py-2"><p id="cPresent" class="text-lg font-bold text-green-400">0</p><p class="text-[11px] text-slate-500">Present</p></div>
-                <div class="bg-slate-900 rounded-lg py-2"><p id="cLate" class="text-lg font-bold text-yellow-400">0</p><p class="text-[11px] text-slate-500">Late</p></div>
-                <div class="bg-slate-900 rounded-lg py-2"><p id="cSkip" class="text-lg font-bold text-purple-400">0</p><p class="text-[11px] text-slate-500">Skip</p></div>
+                <div class="bg-white/40 border border-white/40 rounded-lg py-2"><p id="cPresent" class="text-lg font-bold text-green-600">0</p><p class="text-[11px] text-slate-500">Present</p></div>
+                <div class="bg-white/40 border border-white/40 rounded-lg py-2"><p id="cLate" class="text-lg font-bold text-yellow-600">0</p><p class="text-[11px] text-slate-500">Late</p></div>
+                <div class="bg-white/40 border border-white/40 rounded-lg py-2"><p id="cSkip" class="text-lg font-bold text-purple-600">0</p><p class="text-[11px] text-slate-500">Skip</p></div>
             </div>
         </div>
     </div>
@@ -68,8 +81,8 @@ const resultEl = document.getElementById('result');
 
 function render(data) {
     if (!data.ok) {
-        resultEl.innerHTML = `<div><div class="w-16 h-16 rounded-full bg-red-500/20 text-red-400 grid place-items-center mx-auto mb-3 text-3xl">&times;</div>
-            <p class="text-red-400 font-medium">${data.message}</p></div>`;
+        resultEl.innerHTML = `<div><div class="w-16 h-16 rounded-full bg-red-500/20 text-red-600 grid place-items-center mx-auto mb-3 text-3xl">&times;</div>
+            <p class="text-red-600 font-medium">${data.message}</p></div>`;
         return;
     }
     const colors = { Present: 'green', Late: 'yellow', Skip: 'purple' };
@@ -81,13 +94,13 @@ function render(data) {
 
     resultEl.innerHTML = `
         <div>
-            <div class="w-16 h-16 rounded-full bg-${c}-500/20 text-${c}-400 grid place-items-center mx-auto mb-3 text-2xl font-bold">&#10003;</div>
-            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-${c}-500/20 text-${c}-400 mb-3">${data.status}</span>
-            <p class="text-lg font-bold text-white">${data.student.name}</p>
-            <p class="text-sm text-slate-400">${data.student.reg} &middot; ${data.student.class}</p>
-            <p class="text-sm text-slate-300 mt-2">${data.message}</p>
+            <div class="w-16 h-16 rounded-full bg-${c}-500/20 text-${c}-700 grid place-items-center mx-auto mb-3 text-2xl font-bold">&#10003;</div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-${c}-500/20 text-${c}-700 mb-3">${data.status}</span>
+            <p class="text-lg font-bold text-slate-800">${data.student.name}</p>
+            <p class="text-sm text-slate-600">${data.student.reg} &middot; ${data.student.class}</p>
+            <p class="text-sm text-slate-600 mt-2">${data.message}</p>
             <p class="text-xs text-slate-500 mt-1">${data.time}</p>
-            ${data.fine ? `<p class="text-sm text-rose-400 mt-2 font-medium">Fine: ${data.fine}</p>` : ''}
+            ${data.fine ? `<p class="text-sm text-rose-600 mt-2 font-medium">Fine: ${data.fine}</p>` : ''}
         </div>`;
 }
 
@@ -105,7 +118,7 @@ async function submitCode(code) {
         render(data);
         try { document.getElementById('beep').play(); } catch (e) {}
     } catch (e) {
-        resultEl.innerHTML = `<p class="text-red-400">Network error. Is the server running?</p>`;
+        resultEl.innerHTML = `<p class="text-red-600">Network error. Is the server running?</p>`;
     } finally {
         setTimeout(() => { busy = false; }, 800);
     }
@@ -126,7 +139,7 @@ startBtn.addEventListener('click', () => {
         startBtn.classList.add('hidden');
         stopBtn.classList.remove('hidden');
     }).catch(err => {
-        resultEl.innerHTML = `<p class="text-red-400 text-sm">Camera error: ${err}. Use HTTPS or localhost and allow camera access.</p>`;
+        resultEl.innerHTML = `<p class="text-red-600 text-sm">Camera error: ${err}. Use HTTPS or localhost and allow camera access.</p>`;
     });
 });
 

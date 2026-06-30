@@ -1,0 +1,99 @@
+==========================================================================
+   QR CODE ATTENDANCE MANAGEMENT SYSTEM
+   Project Description and Workflow  (THANGLISH)
+==========================================================================
+
+
+--------------------------------------------------------------------------
+1) PROJECT DESCRIPTION  (Project pathi)
+--------------------------------------------------------------------------
+
+QR Code Attendance Management System nu solrathu oru secure web-based
+application. Idhu oru educational institution la student attendance ah
+digital ah, automatic ah record pannrathukku use aagudhu. Slow ah irukkura,
+thappu varakkudiya manual register ah maathi, oru fast matrum contactless
+workflow kuduthu - ovvoru student kkum oru unique QR code irukum, adha
+normal device camera la scan panna attendance mark aagidum.
+
+Login panna admin thaan classes matrum students manage pannuvaaru, dailyum
+attendance edupaaru, reports ah paapaaru. Oru student ah add panna udane,
+system automatic ah oru unique QR code generate panni server la save pannidum.
+Class time la admin ovvoru student oda QR code ah scan pannuvaaru; system
+andha student ah kandupidichu, scan time ah set panna schedule jodu compare
+panni, status ah record pannidum: Present, Late, Skip (same student rendaavadhu
+thadava scan panna) alladhu Absent. Adikkadi late varra students ku fine
+automatic ah pottu vidum, matrum ellaa data vum real-time dashboard la
+paakalaam, report ah filter pannalaam, CSV ah download pannalaam.
+
+Technology use panni iruku:
+   - PHP 8                 -> back-end logic
+   - MySQL / MariaDB       -> database
+   - PDO (prepared stmts)  -> secure data access (SQL injection thaduppu)
+   - TailwindCSS (CDN)     -> user interface (design)
+   - Vanilla JavaScript    -> interactivity
+   - html5-qrcode          -> camera la QR scan
+
+Mukkiya features:
+   - Secure admin login (bcrypt password, CSRF protection, session)
+   - Class management (add / edit / delete)
+   - Student management + QR code automatic generation
+   - Camera QR scanner, camera illana manual type pannra option
+   - Automatic attendance status (Present / Late / Skip / Absent)
+   - Adikkadi late ku automatic fine calculation
+   - Real-time dashboard statistics
+   - Reports - date / class / student filter + CSV export
+   - Settings maathra mudiyum (schedule, fine rules, password)
+
+
+--------------------------------------------------------------------------
+2) WORKFLOW  (Eppadi work aagudhu)
+--------------------------------------------------------------------------
+
+STEP 1 : INSTALL
+   install.php ah oru thadava run pannu. Idhu database, tables matrum
+   default admin account ah automatic ah create pannidum.
+
+STEP 2 : LOGIN
+   Admin login pannuvaaru (admin / admin123). Oru secure session create
+   aagum, CSRF token jodu protect pannidum.
+
+STEP 3 : CLASS CREATE
+   Classes page la oru pudhu class add pannu (ex: "BCA 1st Year").
+
+STEP 4 : STUDENT ADD
+   Students page la name, register number matrum class kudu.
+   Oru unique QR code automatic ah generate aagi /uploads/qrcodes/ la
+   save aagidum.
+
+STEP 5 : SCAN / ATTENDANCE MARK
+   Scanner page open panni camera start pannu. Ovvoru student oda QR code
+   ah kaattu. Server time check panni status decide pannum:
+        Time la vandha          -> Present
+        Late threshold ku appram -> Late
+        Inniku already scan panna -> Skip (duplicate)
+   Camera illana, register number ah manual ah type pannalaam.
+
+STEP 6 : AUTOMATIC FINE
+   Oru student oda late count, allow panna max ah thaandina, fine automatic
+   ah calculate aagum:  fine = fine_amount x late_count
+   matrum fines table la save aagum.
+
+STEP 7 : REPORTS
+   Reports page la date, class alladhu student vechu attendance ah filter
+   pannu, summary matrum details paaru, CSV ah download pannu.
+
+STEP 8 : SETTINGS
+   Attendance start time, late threshold, fine amount matrum max late days
+   ellam set pannu, admin password um maathalaam.
+
+
+Attendance logic (summary):
+   inniku already Present/Late      -> Skip
+   scan time <= late threshold time -> Present
+   illana                           -> Late
+   Absent = total students - (present + late) andha naal ku
+
+
+==========================================================================
+   END
+==========================================================================
